@@ -1,0 +1,695 @@
+/* 
+ * NIRD Quest Timeline - Optimized CSS 2.1
+ * Challenge: "Modern Web, Old Tech" - La Nuit de l'Info 2025
+ * 
+ * Optimizations:
+ * - Enhanced responsiveness for all screen sizes
+ * - Better visual hierarchy and spacing
+ * - Improved mobile experience
+ * - Optimized for performance (minimal repaints)
+ */
+
+/* ====== RESET & BASE STYLES ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    padding: 15px;
+}
+
+/* ====== HEADER ====== */
+#header {
+    text-align: center;
+    margin-bottom: 30px;
+    background-color: #2c3e50;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 8px;
+}
+
+#header h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+}
+
+#header .subtitle {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+#header .tech-note {
+    margin: 10px 0 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* ====== PROGRESS BAR ====== */
+#progress-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#progress-container h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.progress-bar-outer {
+    width: 100%;
+    height: 30px;
+    background-color: #ecf0f1;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+#progress-bar-inner {
+    width: 0%;
+    height: 100%;
+    background-color: #27ae60;
+    border-radius: 15px;
+}
+
+#progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    text-align: center;
+    line-height: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* ====== TIMELINE STRUCTURE ====== */
+#timeline-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto 60px auto;
+    padding: 0 10px;
+    overflow: visible;
+}
+
+#timeline-wrapper:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+#timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #3498db;
+    margin-left: -2px;
+    z-index: 1;
+}
+
+/* ====== TIMELINE ITEMS ====== */
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    clear: both;
+    min-height: 60px;
+    overflow: visible;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 80px;
+}
+
+.milestone-dot {
+    position: absolute;
+    left: 50%;
+    top: 15px;
+    width: 44px;
+    height: 44px;
+    background-color: white;
+    border: 4px solid #3498db;
+    border-radius: 50%;
+    margin-left: -22px;
+    z-index: 10;
+    text-align: center;
+    line-height: 36px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #3498db;
+}
+
+.milestone-dot.completed {
+    background-color: #27ae60;
+    border-color: #27ae60;
+    color: white;
+}
+
+/* ====== CONTENT BOXES ====== */
+.content-box {
+    width: 45%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 5;
+}
+
+.content-box.left {
+    float: left;
+    margin-right: 5%;
+}
+
+.content-box.right {
+    float: right;
+    margin-left: 5%;
+}
+
+.content-box.completed {
+    border-color: #27ae60;
+    box-shadow: 0 2px 12px rgba(39,174,96,0.2);
+}
+
+.content-box:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ====== STEP HEADER ====== */
+.step-header {
+    overflow: hidden;
+    position: relative;
+}
+
+.step-title-area {
+    float: left;
+    width: 88%;
+}
+
+.toggle-icon {
+    float: right;
+    font-size: 28px;
+    width: 10%;
+    text-align: right;
+    color: #3498db;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.step-header h3 {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+    font-size: 20px;
+}
+
+.step-subtitle {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+/* ====== STEP CONTENT ====== */
+.step-content {
+    margin-top: 15px;
+    clear: both;
+    display: none;
+}
+
+.step-content p {
+    line-height: 1.6;
+    color: #34495e;
+    margin-bottom: 12px;
+}
+
+/* ====== CONTENT SECTIONS ====== */
+.actions-section,
+.impacts-section {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.actions-section strong,
+.impacts-section strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.actions-section ul,
+.impacts-section ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.actions-section li,
+.impacts-section li {
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.impacts-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.impacts-list li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    padding-left: 5px;
+}
+
+/* ====== INFO BOXES ====== */
+.pillar-box {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #e8f4f8;
+    border-left: 4px solid #3498db;
+    border-radius: 4px;
+}
+
+.pillar-box strong {
+    color: #2980b9;
+}
+
+.did-you-know {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #fff9e6;
+    border-left: 4px solid #f39c12;
+    border-radius: 4px;
+}
+
+.did-you-know strong {
+    color: #e67e22;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.did-you-know p {
+    margin: 0;
+    color: #34495e;
+}
+
+.quiz-box {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.quiz-box strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.quiz-box p {
+    margin: 10px 0;
+    color: #34495e;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 2px solid #bdc3c7;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+.quiz-option:hover {
+    background-color: #ecf0f1;
+    border-color: #95a5a6;
+}
+
+.quiz-option.correct {
+    border-color: #27ae60;
+    background-color: #d5f4e6;
+}
+
+.quiz-option.incorrect {
+    border-color: #e74c3c;
+    background-color: #fadbd8;
+}
+
+/* ====== MEDIA BOXES ====== */
+.media-box {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #ecf0f1;
+    border-radius: 4px;
+}
+
+.media-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+}
+
+.media-box iframe {
+    border-radius: 4px;
+    display: block;
+}
+
+.media-caption {
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+.final-message {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #d5f4e6;
+    border-radius: 4px;
+    text-align: center;
+    border: 2px solid #27ae60;
+}
+
+.final-message p {
+    margin: 0;
+    font-size: 15px;
+    color: #27ae60;
+    line-height: 1.5;
+}
+
+/* ====== BUTTONS ====== */
+.complete-btn {
+    margin-top: 15px;
+    padding: 12px 24px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.complete-btn:hover {
+    background-color: #229954;
+}
+
+.complete-btn:active {
+    background-color: #1e8449;
+}
+
+.complete-btn:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+
+/* ====== BACK TO TOP BUTTON ====== */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+}
+
+#back-to-top:hover {
+    background-color: #2980b9;
+}
+
+/* ====== FOOTER ====== */
+#footer {
+    margin-top: 80px;
+    padding: 30px 20px;
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    clear: both;
+    position: relative;
+    z-index: 1;
+}
+
+#footer h3 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+}
+
+#footer p {
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+}
+
+#footer .pillars {
+    margin: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#footer .footer-note {
+    margin: 15px 0 0 0;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ====== RESPONSIVE DESIGN ====== */
+
+/* Tablets - Portrait */
+@media screen and (max-width: 900px) {
+    #header h1 {
+        font-size: 24px;
+    }
+    
+    .content-box.left,
+    .content-box.right {
+        width: 44%;
+    }
+    
+    .content-box.left {
+        margin-right: 6%;
+    }
+    
+    .content-box.right {
+        margin-left: 6%;
+    }
+}
+
+/* Mobile - Large */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    #header {
+        padding: 20px 15px;
+    }
+    
+    #header h1 {
+        font-size: 22px;
+    }
+    
+    #header .subtitle {
+        font-size: 14px;
+    }
+    
+    #progress-container {
+        padding: 15px;
+    }
+    
+    #timeline-wrapper {
+        margin-bottom: 40px;
+    }
+    
+    #timeline-line {
+        left: 30px;
+        margin-left: 0;
+    }
+    
+    .milestone-dot {
+        left: 30px;
+        margin-left: 0;
+        width: 40px;
+        height: 40px;
+        line-height: 32px;
+        font-size: 16px;
+    }
+    
+    .content-box.left,
+    .content-box.right {
+        width: 100%;
+        float: none;
+        margin-left: 70px;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .timeline-item {
+        margin-bottom: 35px;
+    }
+    
+    .timeline-item:last-child {
+        margin-bottom: 60px;
+    }
+    
+    #footer {
+        margin-top: 40px;
+    }
+    
+    #back-to-top {
+        width: 45px;
+        height: 45px;
+        line-height: 45px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 20px;
+    }
+}
+
+/* Mobile - Small */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    
+    #header {
+        padding: 15px 10px;
+    }
+    
+    #header h1 {
+        font-size: 20px;
+    }
+    
+    #header .subtitle {
+        font-size: 13px;
+    }
+    
+    #header .tech-note {
+        font-size: 11px;
+    }
+    
+    #progress-container {
+        padding: 12px;
+    }
+    
+    #progress-container h3 {
+        font-size: 16px;
+    }
+    
+    .progress-bar-outer {
+        height: 26px;
+    }
+    
+    #progress-text {
+        font-size: 12px;
+        line-height: 26px;
+    }
+    
+    #timeline-line {
+        left: 20px;
+    }
+    
+    .milestone-dot {
+        left: 20px;
+        width: 36px;
+        height: 36px;
+        line-height: 28px;
+        font-size: 14px;
+        border-width: 3px;
+    }
+    
+    .content-box.left,
+    .content-box.right {
+        margin-left: 60px;
+        padding: 15px;
+    }
+    
+    .step-header h3 {
+        font-size: 18px;
+    }
+    
+    .step-subtitle {
+        font-size: 13px;
+    }
+    
+    .toggle-icon {
+        font-size: 24px;
+    }
+    
+    .step-content {
+        font-size: 14px;
+    }
+    
+    .complete-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    #footer {
+        padding: 20px 15px;
+    }
+    
+    #footer h3 {
+        font-size: 20px;
+    }
+    
+    #footer .pillars {
+        font-size: 16px;
+    }
+    
+    #back-to-top {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 18px;
+    }
+}
+
+/* Extra Small Devices */
+@media screen and (max-width: 360px) {
+    .content-box.left,
+    .content-box.right {
+        margin-left: 55px;
+        padding: 12px;
+    }
+    
+    .step-header h3 {
+        font-size: 16px;
+    }
+}
